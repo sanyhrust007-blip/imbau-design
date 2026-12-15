@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колерування фарби | IMBAU</title>
+<meta name="robots" content="noindex, nofollow"><!-- прототип: не індексувати -->
+<!-- OpenCart-шаблон: information/tinting.twig (посадкова з формою) -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><!-- піктограма сайту: знак із шапки; замінити на офіційний файл логотипа -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Onest:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/tokens.css?v=39">
+<link rel="stylesheet" href="assets/css/styles.css?v=39">
+</head>
+<body data-page="tinting">
+<div id="site-header"></div>
+<main class="page-main" id="main">
+<div class="container">
+  <nav class="crumbs"><a href="index.html">Головна</a> › <span aria-current="page">Колерування</span></nav>
+  <header class="tint-head"><h1>Колерування фарби за 15 хвилин</h1>
+    <p class="lead">Колеруємо ПФ-фарби, емалі та шпаклівку в будь-який колір із палітр, що є в магазині. Від 1 кг, за 15 хвилин.</p></header>
+
+  <!-- Вибір палітри: п’ять карток із віялами (чотири палітри магазину й «Популярні»). Зразки нижче показують обрану палітру -->
+  <section class="pal-pick" aria-labelledby="pal-l"><div class="pal-pick__head"><h2 id="pal-l">Оберіть палітру</h2><p class="pal-pick__note" data-slot="palnote" aria-live="polite"></p></div>
+    <div class="pal-tabs" role="tablist" aria-labelledby="pal-l" data-slot="pals"></div></section>
+
+  <!-- Примірка відтінку: фото кімнати, стіни якої перефарбовуються в обраний колір -->
+  <section class="viz" aria-label="Примірка відтінку">
+    <div class="viz__left">
+      <div class="viz__room" data-slot="room">
+        <img class="viz__img" src="assets/img/room.webp" alt="Кімната зі стінами обраного відтінку" width="1584" height="672">
+        <img class="viz__walls" src="assets/img/room-walls.webp" alt="" width="1584" height="672" aria-hidden="true">
+        <div class="viz__paint" aria-hidden="true"></div>
+        <div class="viz__tag" data-slot="vtag" aria-live="polite"></div>
+      </div>
+      <!-- Екран не передає колір точно: запрошуємо побачити відтінок у магазині (правка ліда 18.11.2026) -->
+      <aside class="viz__live"><span class="viz__live-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div><b>Екран не передає колір точно</b><p>Той самий відтінок на телефоні, моніторі й стіні виглядає по-різному. Приходьте до магазину: покажемо віяло палітри й зробимо пробний викрас, перш ніж колерувати весь об’єм.</p>
+          <div class="viz__live-act"><a class="btn btn--dark" href="stores.html">Як доїхати до магазину</a><button type="button" class="link" data-vizorder>Залишити заявку на відтінок</button></div></div></aside>
+    </div>
+    <div class="viz__panel">
+      <h2>Приміряйте відтінок</h2>
+      <p class="small ink-2">Оберіть гаму на смужці й натисніть на зразок: стіни в кімнаті перефарбуються. Відтінок можна знайти за кодом або назвою.</p>
+      <label class="viz__search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr-only">Пошук відтінку</span><input class="input" id="viz-q" placeholder="Код або назва, наприклад S 1002-B" autocomplete="off"></label>
+      <div class="viz__groups" data-slot="swatches"></div>
+      <button class="btn btn--primary btn--lg btn--block" type="button" data-vizorder>Замовити цей відтінок</button>
+      <p class="xs muted">Зразки на сторінці — частина кожної палітри; повне віяло є в магазині. Заколерований товар повернути не можна.</p>
+    </div>
+  </section>
+
+  <div class="service-hero section">
+    <div><h2>Як це працює</h2>
+      <ol class="steps-list" style="margin-top:24px"><li><span><b>Надішліть фото або код</b><br><span class="ink-2">Відтінок із палітри вище, код кольору, зразок або посилання на Pinterest</span></span></li><li><span><b>Підберемо базу й відтінок</b><br><span class="ink-2">Скажемо, яка фарба, емаль чи шпаклівка підійде під ваш колір</span></span></li><li><span><b>Зробимо пробний зразок</b><br><span class="ink-2">У магазині ви побачите колір наживо, до колерування всього об’єму</span></span></li><li><span><b>Заколеруємо й видамо</b><br><span class="ink-2">За 15 хвилин. Рецепт зберігаємо: докупите той самий колір</span></span></li></ol></div>
+    <form class="card stack" data-form="tint">
+      <h2 style="font-size:22px">Заявка на колерування</h2>
+      <div class="field"><label class="field__label" for="tn-code">Код кольору або посилання на Pinterest</label><input class="input" id="tn-code" value=""></div>
+      <div class="step__grid"><div class="field"><label class="field__label" for="tn-p">Що колеруємо</label><select class="select" id="tn-p"><option>ПФ-фарба або емаль</option><option>Шпаклівка</option></select></div><div class="field"><label class="field__label" for="tn-v">Обсяг, кг</label><input class="input" id="tn-v" inputmode="numeric" value="3"></div></div>
+      <div class="field"><label class="field__label" for="tn-f">Фото зразка (необов’язково)</label><input class="input" id="tn-f" type="file" accept="image/*" style="padding-top:10px"></div>
+      <div class="field"><label class="field__label" for="tn-ph">Телефон або Viber</label><input class="input js-phone" id="tn-ph" type="tel" placeholder="+38 (0__) ___-__-__"><span class="field__error">Вкажіть номер у форматі +38 (0XX) XXX-XX-XX</span></div>
+      <button class="btn btn--primary btn--lg">Надіслати заявку</button>
+    </form>
+  </div>
+  <section class="section"><div class="section-head"><h2>Що колеруємо</h2><span class="section-head__note">Які бази колеруються в кожну палітру, уточнює магазин</span></div>
+    <div class="tint-what"><div><b>ПФ-фарби та емалі</b><span>Для металу, дерева й фасадних елементів</span></div><div><b>Шпаклівка</b><span>Готова акрилова, під фарбування і як фінішне покриття</span></div></div><div class="listing grid-4" data-slot="products"></div></section>
+  <div data-faqslot data-topics="tint" data-cls="section" data-title="Питання про колерування"></div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js?v=39"></script>
+<script src="assets/js/palettes.js?v=39"></script>
+<script src="assets/js/app.js?v=39"></script>
+<script src="assets/js/pages.js?v=39"></script>
+</body>
+</html>
