@@ -141,7 +141,7 @@
   const state = p => p.state || ((p.stock.kazka + p.stock.sklad) > 0 ? 'ok' : 'out');
   /* ---------- Накопичувальна картка ----------
      Картка є в покупця, що увійшов; рівень залежить від суми покупок (IMB.DISCOUNT у data.js).
-     Знижки не сумуються: діє більша — картка, акційна ціна чи ціна від кількості. */
+     Картка 3/5/7 % не діє на товари зі знижкою (акція, уцінка): там лише акційна ціна (рішення власника 16.12.2026). Ціна від кількості — діє вигідніша з двох. */
   const cardAt = spent => { const T = IMB.DISCOUNT.tiers; let i = 0; T.forEach((t, j) => { if (spent >= t[0]) i = j; }); const nx = T[i + 1]; return { i, pct: T[i][1], spent, next: nx ? { sum: nx[0], pct: nx[1] } : null, left: nx ? nx[0] - spent : 0 }; };
   const card = () => { const T = IMB.DISCOUNT.tiers, c = cardAt(S.user ? IMB.DISCOUNT.demo.spent : 0); c.on = !!S.user; if (!c.on) c.pct = 0; c.first = T[0][1]; c.max = T[T.length - 1][1]; return c; };
   /* Ціна зі знижкою: від 50 грн округлюємо до гривні, дешевші товари — до копійки */
@@ -152,7 +152,7 @@
 
   /* Фасовка товару. price — ціна, яку платить покупець; full — звичайна ціна (її перекреслюємо);
      off — відсоток знижки; by — звідки знижка: 'card' (картка клієнта), 'promo' (акція чи уцінка) або ''. */
-  const pack = (p, k = p.sel) => { const [label, kg, shelf, base] = p.packs[k]; const full = p.was ? Math.round(shelf / (1 - p.was / 100)) : shelf, c = card().pct, byCard = c > (p.was || 0);
+  const pack = (p, k = p.sel) => { const [label, kg, shelf, base] = p.packs[k]; const full = p.was ? Math.round(shelf / (1 - p.was / 100)) : shelf, c = card().pct, byCard = c > 0 && !p.was;
     return { k, label, kg, base, full, price: byCard ? cut(full, c) : shelf, off: byCard ? c : p.was || 0, by: byCard ? 'card' : p.was ? 'promo' : '' }; };
   const perUnit = (p, k) => { const pk = pack(p, k); return pk.base > 1 || p.unit === 'кг' || p.unit === 'л' || p.unit === 'м²' ? `${num(pk.price / pk.base)} грн/${p.unit}` : ''; };
   /* Обмеження Нової пошти: ЛФМ не відправляємо; >30 кг або листові — тільки місто */
@@ -190,7 +190,7 @@
   Object.assign(IMB, { maxQty, normQty });
 
   /* Кошик */
-  const cartLines = () => S.cart.filter(x => P(x.id) && state(P(x.id)) !== 'ended').map(x => { const p = P(x.id); if (!p.packs[x.pack]) x.pack = p.sel; /* фасовку могли прибрати */ x.qty = normQty(x.qty, p); const pk = pack(p, x.pack); const unitPrice = p.step && x.qty >= p.step[0] && x.pack === p.sel ? Math.min(p.step[1], pk.price) : pk.price; /* full — сума без картки; ifCard — скільки заощадив би гість із карткою першого рівня */ const viaCard = pk.by === 'card' && unitPrice === pk.price, first = IMB.DISCOUNT.tiers[0][1], guest = !S.user && first > (p.was || 0) ? Math.min(unitPrice, cut(pk.full, first)) : unitPrice; return Object.assign({ p, pk, unitPrice, sum: unitPrice * x.qty, full: (viaCard ? pk.full : unitPrice) * x.qty, ifCard: (unitPrice - guest) * x.qty, kg: pk.kg * x.qty }, x); });
+  const cartLines = () => S.cart.filter(x => P(x.id) && state(P(x.id)) !== 'ended').map(x => { const p = P(x.id); if (!p.packs[x.pack]) x.pack = p.sel; /* фасовку могли прибрати */ x.qty = normQty(x.qty, p); const pk = pack(p, x.pack); const unitPrice = p.step && x.qty >= p.step[0] && x.pack === p.sel ? Math.min(p.step[1], pk.price) : pk.price; /* full — сума без картки; ifCard — скільки заощадив би гість із карткою першого рівня */ const viaCard = pk.by === 'card' && unitPrice === pk.price, first = IMB.DISCOUNT.tiers[0][1], guest = !S.user && !p.was ? Math.min(unitPrice, cut(pk.full, first)) : unitPrice; return Object.assign({ p, pk, unitPrice, sum: unitPrice * x.qty, full: (viaCard ? pk.full : unitPrice) * x.qty, ifCard: (unitPrice - guest) * x.qty, kg: pk.kg * x.qty }, x); });
   const cartCount = () => S.cart.reduce((s, x) => s + x.qty, 0);
   const cartTotals = () => { const l = cartLines(); const sub = l.reduce((s, x) => s + x.sum, 0); const disc = S.promo ? Math.round(sub * S.promo.pct / 100) : 0; /* подарунковий сертифікат покриває суму повністю або частково */ const gift = S.gift && l.length ? Math.min(S.gift.sum, sub - disc) : 0; return { lines: l, sub, disc, gift, card: Math.round(l.reduce((s, x) => s + x.full - x.sum, 0)), ifCard: Math.round(l.reduce((s, x) => s + x.ifCard, 0)), total: sub - disc - gift, kg: l.reduce((s, x) => s + x.kg, 0), np: l.map(x => npReason(x.p, x.pack) && x.p.name + ' — ' + npReason(x.p, x.pack)).filter(Boolean) }; };
   Object.assign(IMB, { cartLines, cartCount, cartTotals });
